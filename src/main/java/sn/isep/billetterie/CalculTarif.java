@@ -4,9 +4,9 @@ package sn.isep.billetterie;
 public class CalculTarif {
 
     public int prix(int zone, int age, boolean etudiant) {
-        if (age < 0) {
+            if (age < 0) {
             throw new IllegalArgumentException("Age negatif : " + age);
-        }
+       }
         int prixPlein = prixPlein(zone);
         if (age < 5) {
             return 0;

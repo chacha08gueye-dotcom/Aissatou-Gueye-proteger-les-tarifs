@@ -1,3 +1,5 @@
+Étape 1 : le premier test, la première régression
+
 Que dit Maven ? *Il reste vert !* Il ne rougit pas.
 
 Pourquoi c'est grave ? Parce que tu as mis un bug dans le code : un enfant de 5 ans devrait payer, mais maintenant il paie 0, il est gratuit. Et ton test `test2` ne le voit pas, il reste vert. Il ne protège rien.
@@ -11,3 +13,23 @@ Remets `age < 5` après, pour enlever le sabotage.
 1. *Nom `test2`* : on ne comprend rien. Ça ne dit pas ce qu'il teste.
 2. *`if (y != 0)`* : c'est le pire. Un test ne doit jamais avoir de `if`. Si la condition est fausse, il ne teste rien et il reste vert pour rien.
 3. *`600 / 2`* : on ne comprend pas d'où ça vient. Il faut mettre directement le résultat attendu, `300`, pas un calcul. Et la variable `y` ne veut rien dire, il faut l'appeler `prix`.
+
+Étape 3 : choisir ses cas
+
+1. `1, 30, false, 200` : si tu te trompes de prix plein Zone 1, elle rougit.
+2. `2, 30, false, 400` : si tu te trompes de prix plein Zone 2, elle rougit.
+3. `3, 30, false, 600` : si tu te trompes de prix plein Zone 3, elle rougit.
+4. `1, 4, false, 0` : si tu oublies la gratuité moins de 5 ans, elle rougit.
+5. `1, 5, false, 200` : si tu mets `age <= 5` au lieu de `age < 5`, elle rougit. C'est le sabotage de la question 5.
+6. `1, 65, false, 100` : si tu oublies la réduction senior -50%, elle rougit.
+7. `1, 20, true, 150` : si tu oublies la réduction étudiant -25%, elle rougit.
+8. `2, 60, true, 200` : si tu mets `if` au lieu de `else if`, elle donne 300 au lieu de 200, elle rougit. C'est le piège de la question 4.
+
+Une ligne sans réponse = une ligne inutile. Là, chaque ligne attrape un défaut différent.
+
+
+![alt text](image.png)
+
+ >*Bonus 1 :* La liste `static` était partagée entre les tests. Le 2ème test trouvait taille 2 au lieu de 1. Corrigé en vidant la liste avec `@BeforeEach`, chaque test devient indépendant.
+
+> *Bonus 2 :* J'ai remplacé `age >= 60` par `age > 59`. Aucun test ne devient rouge car pour un entier, les deux conditions sont équivalentes. C'est un mutant équivalent.
