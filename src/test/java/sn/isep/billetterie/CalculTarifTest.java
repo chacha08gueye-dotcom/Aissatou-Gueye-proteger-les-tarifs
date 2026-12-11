@@ -38,4 +38,38 @@ class CalculTarifTest {
         CalculTarif calcul = new CalculTarif();
         assertThat(calcul.prix(2, 20, true)).isEqualTo(300);
     }
+    @Test
+    void un_enfant_de_4_ans_paie_0_franc() {
+        CalculTarif calcul = new CalculTarif();
+        assertThat(calcul.prix(1, 4, false)).isEqualTo(0);
+    }
+
+    @Test
+    void un_enfant_de_5_ans_en_Zone_1_paie_200_francs() {
+        CalculTarif calcul = new CalculTarif();
+        assertThat(calcul.prix(1, 5, false)).isEqualTo(200);
+        }
+    @Test
+    void un_adulte_en_Zone_1_paie_200_francs() {
+        CalculTarif calcul = new CalculTarif();
+        assertThat(calcul.prix(1, 30, false)).isEqualTo(200);
+    }
+
+    @Test
+    void un_adulte_en_Zone_3_paie_600_francs() {
+        CalculTarif calcul = new CalculTarif();
+        assertThat(calcul.prix(3, 30, false)).isEqualTo(600);
+    }
+
+    @Test
+    void un_etudiant_en_Zone_1_paie_150_francs() {
+        CalculTarif calcul = new CalculTarif();
+        assertThat(calcul.prix(1, 20, true)).isEqualTo(150);
+    }
+
+    @Test
+    void un_senior_en_Zone_1_paie_100_francs() {
+        CalculTarif calcul = new CalculTarif();
+        assertThat(calcul.prix(1, 65, false)).isEqualTo(100);
+    }
 }

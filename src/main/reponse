@@ -1,0 +1,13 @@
+Que dit Maven ? *Il reste vert !* Il ne rougit pas.
+
+Pourquoi c'est grave ? Parce que tu as mis un bug dans le code : un enfant de 5 ans devrait payer, mais maintenant il paie 0, il est gratuit. Et ton test `test2` ne le voit pas, il reste vert. Il ne protège rien.
+
+Pourquoi ? Parce que avec ce bug, `y` devient `0`. Et le test dit `if (y != 0)`... donc si `y = 0`, il ne vérifie *rien du tout*. Il passe sans rien vérifier.
+
+Remets `age < 5` après, pour enlever le sabotage.
+
+2. Les 3 défauts de ce test sont:
+
+1. *Nom `test2`* : on ne comprend rien. Ça ne dit pas ce qu'il teste.
+2. *`if (y != 0)`* : c'est le pire. Un test ne doit jamais avoir de `if`. Si la condition est fausse, il ne teste rien et il reste vert pour rien.
+3. *`600 / 2`* : on ne comprend pas d'où ça vient. Il faut mettre directement le résultat attendu, `300`, pas un calcul. Et la variable `y` ne veut rien dire, il faut l'appeler `prix`.
